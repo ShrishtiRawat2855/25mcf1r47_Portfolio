@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+
+    <link rel="stylesheet" href="Home.css">
+    <link rel="icon" type="image/jpeg" href="logo.jfif">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <!--font style -- great vibes-->
+    <link href='https://fonts.googleapis.com/css?family=Great+Vibes' rel='stylesheet'>
+
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar">
+      <!-- Logo -->
+      <div class="logo">
+        <img src="Logo.jfif" alt="Initials Logo">
+        <span>Shrishti Rawat</span>
+      </div>
+
+      <!-- Menu -->
+      <ul class="nav-links">
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="Portfolio.html">Portfolio</a></li>
+        <li><a href="Service.html">Services</a></li>
+        <li><a href="Testimonial.html">Testimonial</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="Contact.html" >Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!--navigation bar ends here-->
+
+<!-- main portion starts here -->
+<main class="hero-banner">
+  <div class="hero-content">
+    <h1><span class="elegant"></span> <span class="bold">Shrishti Rawat</span></h1>
+    <p class="typing-text">A Student on a Mission!!!</p>
+    <button class="cta-button">Get Started to know me more!!!</button>
+  </div>
+</main>
+
+<script>
+  // Ripple Effect on Button Click
+  document.querySelector('.cta-button').addEventListener('click', function (e) {
+    const ripple = document.createElement('span');
+    ripple.classList.add('ripple');
+    this.appendChild(ripple);
+
+    const rect = this.getBoundingClientRect();
+    ripple.style.left = `${e.clientX - rect.left}px`;
+    ripple.style.top = `${e.clientY - rect.top}px`;
+
+    setTimeout(() => ripple.remove(), 600);
+  });
+</script>
+
+
+
+
+ <br>
+<br>
+<br>
+<br>
+    <!-- Footer starts here -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <!-- Logo and Tagline -->
+      <div class="footer-section logo-section">
+        <img src="Logo.jfif" alt="My Logo" class="footer-logo">
+        <p class="tagline">Shrishti Rawat</p>
+        <p> Me, when I could not comprise with being me!!!</p>
+      </div>
+
+      <!-- Pages -->
+      <div class="footer-section">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="Home.html">Home</a></li>
+          <li><a href="Portfolio.html">Portfolio</a></li>
+          <li><a href="Service.html">Services</a></li>
+          <li><a href="About.html">About</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info with Icons -->
+        <div class="footer-section">
+            <h4>Contact Me</h4>
+            <p><i class="fas fa-envelope bounce-animation"></i> shrishtirawat@gmail.com</p>
+            <p><i class="fas fa-phone bounce-animation"></i> +91 9944001133</p>
+            <p><i class="fas fa-map-marker-alt bounce-animation"></i> gali no 8 <br> Krishna Vihar Gumaniwala Rishikesh<br> Dehradun, Uttarakhand - 249204</p>
+        </div>
+
+      <!-- Social Links with Icons -->
+        <div class="footer-section">
+        <h4>Follow Me</h4>
+        <a href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f bounce-animation"></i></a>
+        <a href="#" aria-label="Twitter" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter bounce-animation"></i></a>
+        <a href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-instagram bounce-animation"></i>
+        </a>
+        <a href="#" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube bounce-animation"></i></a>
+        <br>
+        <h4> Find my website from </h4>
+        <a href="#" aria-label="Google Chrome" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-chrome bounce-animation"></i>
+        </a>
+        <a href="#" aria-label="Mozilla Firefox">
+          <i class="fab fa-firefox-browser bounce-animation"></i>
+        </a>
+        <a href="#" aria-label="Microsoft Edge">
+          <i class="fab fa-edge bounce-animation"></i>
+        </a>
+        <a href="#" aria-label="Internet Explorer">
+          <i class="fab fa-internet-explorer bounce-animation"></i>
+        </a>
+        <a href="#" aria-label="Opera">
+          <i class="fab fa-opera bounce-animation"></i> 
+        </a>
+        </div>
+
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2025 Your Company. <br> All rights reserved.</p>
+        <p class="policies">
+          <a href="#">Privacy Policy</a> <br>
+          <a href="#">Terms and Conditions</a>
+        </p>
+</div>
+
+  </footer>
+    
+</body>
+</html>

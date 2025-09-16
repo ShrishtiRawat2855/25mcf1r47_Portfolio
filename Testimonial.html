@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonial</title>
+
+    <link rel="stylesheet" href="Home.css">
+    <link rel="icon" type="image/jpeg" href="logo.jfif">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!--font style -- great vibes-->
+    <link href='https://fonts.googleapis.com/css?family=Great+Vibes' rel='stylesheet'>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar">
+      <!-- Logo -->
+      <div class="logo">
+        <img src="Logo.jfif" alt="Initials Logo">
+        <span>Shrishti Rawat</span>
+      </div>
+
+      <!-- Menu -->
+      <ul class="nav-links">
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="Portfolio.html">Portfolio</a></li>
+        <li><a href="Service.html">Services</a></li>
+        <li><a href="Testimonial.html">Testimonial</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="Contact.html" >Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!--navigation bar ends here-->
+
+
+<!--main part-->
+<section id="about" class="container">
+    <h2 class="section-title">Testimonials</h2>
+    <div class="testimonials">
+      <div class="testimonial"><strong>Alex R., Product Lead</strong><p class="muted spaced">"Mentor for the project of machine learning cyber security AI-driven internal based software."</p></div>
+      <div class="testimonial"><strong>Sam P., Founder</strong><p class="muted spaced">"Manager who guided me thorugh the pecularities of working in Infosys."</p></div>
+      <div class="testimonial"><strong>Leila K., CTO</strong><p class="muted spaced">"Business partner helped me with my data analytics bore managing the high frame networking."</p></div>
+      <div class="test-controls"><div class="dot active" data-index="0"></div><div class="dot" data-index="1"></div><div class="dot" data-index="2"></div></div>
+    </div>
+  </section>
+
+  
+
+  <script>
+    // Wrap everything so DOM is guaranteed
+    document.addEventListener('DOMContentLoaded', function () {
+      try {
+        // Typing animation
+        (function(){
+          const phrases = ["interfaces.", "microinteractions.", "human-centered design.", "fast & accessible code."];
+          const el = document.getElementById('typed-text');
+          if (!el) return;
+          let pi = 0, ci = 0, forward = true;
+          function tick(){
+            const phrase = phrases[pi];
+            if(forward){
+              ci++;
+              if(ci > phrase.length){ forward=false; setTimeout(tick,900); return; }
+            } else {
+              ci--;
+              if(ci < 0){ forward=true; pi=(pi+1)%phrases.length; setTimeout(tick,300); return; }
+            }
+            el.textContent = phrase.slice(0,ci);
+            setTimeout(tick, forward ? 90 : 45);
+          }
+          tick();
+        })();
+
+        // CTA ripple + scroll
+        const ctaBtn = document.getElementById('cta-btn');
+        if (ctaBtn) {
+          ctaBtn.addEventListener('click', function(e){
+            const btn = e.currentTarget;
+            const rect = btn.getBoundingClientRect();
+            const circle = document.createElement('span');
+            circle.classList.add('ripple');
+            const size = Math.max(rect.width, rect.height);
+            circle.style.width = circle.style.height = size + 'px';
+            circle.style.left = (e.clientX - rect.left - size/2) + 'px';
+            circle.style.top = (e.clientY - rect.top - size/2) + 'px';
+            btn.appendChild(circle);
+            setTimeout(()=> circle.remove(),900);
+
+            const contact = document.querySelector('#contact');
+            if(contact) contact.scrollIntoView({behavior:'smooth', block:'start'});
+          });
+        }
+
+        // Testimonials: slider + reveal
+        const testimonials = Array.from(document.querySelectorAll('.testimonial'));
+        const dots = Array.from(document.querySelectorAll('.dot'));
+        let current = 0;
+        function showTest(i){
+          testimonials.forEach((t, idx) => {
+            t.style.display = (idx === i) ? 'block' : 'none';
+            t.classList.toggle('visible', idx === i);
+            if (dots[idx]) dots[idx].classList.toggle('active', idx === i);
+          });
+          current = i;
+        }
+        if (dots.length && testimonials.length) {
+          dots.forEach(d => d.addEventListener('click', ()=> showTest(+d.dataset.index)));
+          let auto = setInterval(()=> showTest((current+1)%testimonials.length), 5000);
+          const testsContainer = document.querySelector('.testimonials');
+          if (testsContainer) {
+            testsContainer.addEventListener('mouseenter', ()=> clearInterval(auto));
+            testsContainer.addEventListener('mouseleave', ()=> auto = setInterval(()=> showTest((current+1)%testimonials.length), 5000));
+          }
+          showTest(0);
+        }
+
+        // IntersectionObserver reveal for testimonials (adds visible class)
+        const tElems = document.querySelectorAll('.testimonial');
+        if (window.IntersectionObserver && tElems.length) {
+          const tObserver = new IntersectionObserver((entries)=>{
+            entries.forEach(entry => {
+              if(entry.isIntersecting){
+                entry.target.classList.add('visible');
+              }
+            });
+          }, {threshold:0.18});
+          tElems.forEach(t=> tObserver.observe(t));
+        } else {
+          // fallback: just reveal
+          tElems.forEach(t=> t.classList.add('visible'));
+        }
+
+        // Contact form validation & shake
+        const form = document.getElementById('contactForm');
+        const sendBtn = document.getElementById('sendBtn');
+        function validateForm(){
+          const name = (document.getElementById('name')||{}).value || '';
+          const email = (document.getElementById('email')||{}).value || '';
+          const message = (document.getElementById('message')||{}).value || '';
+          // FIXED: correct regex for emails
+          const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+          return name.trim() && emailOk && message.trim();
+        }
+        if (form && sendBtn) {
+          form.addEventListener('submit', function(e){
+            e.preventDefault();
+            if(!validateForm()){
+              sendBtn.classList.remove('shake');
+              void sendBtn.offsetWidth; // reflow to restart animation
+              sendBtn.classList.add('shake');
+              if(!document.getElementById('name').value.trim()) document.getElementById('name').focus();
+              else if(!document.getElementById('email').value.trim()) document.getElementById('email').focus();
+              else document.getElementById('message').focus();
+              return;
+            }
+            sendBtn.textContent = "Sent!";
+            sendBtn.disabled = true;
+            setTimeout(()=>{ sendBtn.textContent = "Send Message"; sendBtn.disabled = false; form.reset(); }, 1400);
+          });
+        }
+
+        // lazy loading images
+        document.querySelectorAll('.card img').forEach(img => { try { img.loading = 'lazy'; } catch(e) {} });
+
+      } catch (err) {
+        // If anything else throws, it will show in console so you can paste it here.
+        console.error('Portfolio script error:', err);
+      }
+    });
+  </script>
+
+
+    <!-- Footer starts here -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <!-- Logo and Tagline -->
+      <div class="footer-section logo-section">
+        <img src="Logo.jfif" alt="My Logo" class="footer-logo">
+        <p class="tagline">Shrishti Rawat</p>
+        <p> Me, when I could not comprise with being me!!!</p>
+      </div>
+
+      <!-- Pages -->
+      <div class="footer-section">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="Home.html">Home</a></li>
+          <li><a href="Portfolio.html">Protfolio</a></li>
+          <li><a href="Service.html">Services</a></li>
+          <li><a href="Testimonial.html">Testimonial</a></li>
+          <li><a href="About.html">About</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info with Icons -->
+        <div class="footer-section">
+            <h4>Contact Me</h4>
+            <p><i class="fas fa-envelope  bounce-animation"></i> shrishtirawat@gmail.com</p>
+            <p><i class="fas fa-phone  bounce-animation"></i> +91 9944001133</p>
+            <p><i class="fas fa-map-marker-alt  bounce-animation"></i> gali no 8 <br> Krishna Vihar Gumaniwala Rishikesh<br> Dehradun, Uttarakhand - 249204</p>
+        </div>
+
+      <!-- Social Links with Icons -->
+        <div class="footer-section">
+        <h4>Follow Me</h4>
+        <a href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f  bounce-animation"></i></a>
+        <a href="#" aria-label="Twitter" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter  bounce-animation"></i></a>
+        <a href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-instagram  bounce-animation"></i>
+        </a>
+        <a href="#" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube  bounce-animation"></i></a>
+        <br>
+        <h4> Find my website from </h4>
+        <a href="#" aria-label="Google Chrome" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-chrome  bounce-animation"></i>
+        </a>
+        <a href="#" aria-label="Mozilla Firefox">
+          <i class="fab fa-firefox-browser  bounce-animation"></i>
+        </a>
+        <a href="#" aria-label="Microsoft Edge">
+          <i class="fab fa-edge  bounce-animation"></i>
+        </a>
+        <a href="#" aria-label="Internet Explorer">
+          <i class="fab fa-internet-explorer  bounce-animation"></i>
+        </a>
+        <a href="#" aria-label="Opera">
+          <i class="fab fa-opera bounce-animation"></i> 
+        </a>
+        </div>
+
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2025 Your Company. <br> All rights reserved.</p>
+        <p class="policies">
+          <a href="#">Privacy Policy</a> <br>
+          <a href="#">Terms and Conditions</a>
+        </p>
+</div>
+
+  </footer>
+    
+</body>
+</html>
